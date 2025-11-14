@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>병원 배너 카드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 배경 이미지용 클래스 - 솜사탕 파스텔톤 그라데이션 */
+        .banner-bg-color {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.4), rgba(196, 181, 253, 0.4));
+        }
+        
+        /* Do Hyeon 폰트 추가 */
+        @import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap');
+        
+        .font-do-hyeon {
+            font-family: 'Do Hyeon', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 p-8">
+    <div class="max-w-6xl mx-auto space-y-8">
+        <h1 class="text-3xl font-bold text-gray-800 text-center mb-12">병원 배너 카드 컴포넌트</h1>
+        
+        <!-- 배경 이미지가 있는 배너 카드 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">1. 배경 이미지가 있는 배너 카드</h2>
+            
+            <div class="p-6">
+                <div class="banner-bg-color rounded-xl relative overflow-hidden">
+                    <div class="flex items-stretch min-h-[300px]">
+                        <!-- 좌측: 텍스트 영역 -->
+                        <div class="flex-1 p-8 flex flex-col justify-center">
+                            <!-- 뱃지 -->
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-4 w-fit">
+                                신규 서비스
+                            </div>
+                            
+                            <!-- 타이틀 -->
+                            <h3 class="text-4xl font-do-hyeon font-black mb-4 leading-tight text-black">
+                                24시간 응급실 운영<br>
+                                <span class="text-black">언제든지 안전하게</span>
+                            </h3>
+                            
+                            <!-- 본문 텍스트 -->
+                            <p class="text-black text-lg mb-8 max-w-md font-medium">
+                                365일 24시간 전문의가 상주하여 응급환자를 진료합니다. 
+                                최첨단 의료장비와 숙련된 의료진이 함께합니다.
+                            </p>
+                            
+                            <!-- 버튼 그룹 -->
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <!-- CTA 버튼 -->
+                                <button class="bg-gray-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors duration-200 shadow-lg">
+                                    응급실 위치 확인
+                                </button>
+                                
+                                <!-- Sub 버튼 -->
+                                <button class="bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                                    진료 안내
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 우측: 이미지 영역 -->
+                        <div class="flex-shrink-0 w-80 relative">
+                            <img src="main.png" alt="병원 이미지" class="w-full h-full object-cover">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 배경 이미지가 없는 배너 카드 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">2. 배경 이미지가 없는 배너 카드</h2>
+            
+            <div class="p-6">
+                <div class="bg-gradient-to-br from-rose-100 to-indigo-200 rounded-xl p-8 text-white relative border-2 border-rose-100">
+                    <!-- 뱃지 -->
+                    <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-4">
+                        건강검진 특가
+                    </div>
+                    
+                    <!-- 타이틀 -->
+                    <h3 class="text-4xl font-do-hyeon font-black mb-4 leading-tight text-black">
+                        종합건강검진<br>
+                        <span class="text-black">특별 할인가</span>
+                    </h3>
+                    
+                    <!-- 본문 텍스트 -->
+                    <p class="text-black text-lg mb-8 max-w-md font-medium">
+                        정확한 진단과 체계적인 관리로 건강한 삶을 시작하세요. 
+                        예약 시 최대 30% 할인 혜택을 받으실 수 있습니다.
+                    </p>
+                    
+                    <!-- 버튼 그룹 -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <!-- CTA 버튼 -->
+                        <button class="bg-gray-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors duration-200 shadow-lg">
+                            검진 예약하기
+                        </button>
+                        
+                        <!-- Sub 버튼 -->
+                        <button class="bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                            검진 프로그램 보기
+                        </button>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+        
+        <!-- 추가 예시 카드들 -->
+        <div class="grid md:grid-cols-2 gap-6">
+            <!-- 미니 배너 카드 1 (이미지 배경) -->
+            <div class="bg-white rounded-xl shadow-md overflow-hidden border border-pink-100">
+                <div class="banner-bg-image p-6 text-white">
+                    <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-3">
+                        이벤트
+                    </div>
+                    <h4 class="text-xl font-do-hyeon font-black mb-2 text-black">무료 건강상담</h4>
+                    <p class="text-black text-sm mb-4 font-medium">전문의와 1:1 상담 기회</p>
+                    <div class="flex gap-2">
+                        <button class="bg-gray-900 text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-gray-800 transition-colors">
+                            신청하기
+                        </button>
+                        <button class="bg-white text-gray-700 text-sm font-semibold px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                            자세히
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 미니 배너 카드 2 (그라데이션 배경) -->
+            <div class="bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl p-6 text-white border-2 border-pink-200">
+                <div class="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-3">
+                    프리미엄
+                </div>
+                <h4 class="text-xl font-do-hyeon font-black mb-2 text-black">VIP 진료실</h4>
+                <p class="text-black text-sm mb-4 font-medium">편안하고 프라이빗한 진료</p>
+                <div class="flex gap-2">
+                    <button class="bg-gray-900 text-white text-sm font-semibold px-4 py-2 rounded-md hover:bg-gray-800 transition-colors">
+                        예약하기
+                    </button>
+                    <button class="bg-white text-gray-700 text-sm font-semibold px-4 py-2 rounded-md hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                        안내
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q&A - I.WON</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Do+Hyeon:wght@400&display=swap" rel="stylesheet">
+    
+    <style>
+        .font-do-hyeon {
+            font-family: 'Do Hyeon', sans-serif;
+        }
+        
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+
+        .qna-item {
+            transition: all 0.3s ease;
+        }
+
+        .qna-item.active .answer {
+            max-height: 500px;
+            opacity: 1;
+        }
+
+        .answer {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .qna-item.active .toggle-icon {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50">
+    <!-- 네비게이션 -->
+    <nav class="bg-transparent backdrop-blur-sm sticky top-0 z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <!-- 로고 -->
+                <div class="flex items-center">
+                    <h1 class="text-2xl font-do-hyeon font-black text-gray-900">I.WON</h1>
+                </div>
+                
+                <!-- 데스크톱 메뉴 -->
+                <div class="hidden md:flex items-center">
+                    <div class="bg-white bg-opacity-80 rounded-full px-6 py-2 border border-gray-200">
+                        <div class="flex items-center space-x-8">
+                            <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">홈</a>
+                            <a href="index.html#procedures" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">시술안내</a>
+                            <a href="index.html#reviews" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">후기</a>
+                            <a href="index.html#events" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">이벤트</a>
+                            <a href="index.html#blog" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">블로그</a>
+                            <a href="qna.html" class="text-pink-600 font-semibold text-xs">Q&A</a>
+                            <a href="admin.html" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">관리자</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- 모바일 메뉴 -->
+                <div class="md:hidden">
+                    <div class="bg-white bg-opacity-80 rounded-full px-4 py-2 border border-gray-200">
+                        <div class="flex items-center space-x-4">
+                            <span class="text-gray-900 font-semibold text-xs">I.WON</span>
+                            <div class="w-px h-4 bg-gray-300"></div>
+                            <a href="index.html" class="text-gray-700 hover:text-pink-600 font-semibold text-xs">홈</a>
+                            <a href="qna.html" class="text-pink-600 font-semibold text-xs">Q&A</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 헤더 섹션 -->
+    <section class="py-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="mb-8">
+                <span class="bg-gradient-to-r from-pink-100 to-blue-100 text-gray-700 px-4 py-2 rounded-full text-sm font-semibold">Q&A</span>
+            </div>
+            <h1 class="text-4xl md:text-5xl font-do-hyeon font-black text-gray-900 mb-6">
+                자주 묻는 질문
+            </h1>
+            <p class="text-lg text-gray-600 mb-8 font-medium">
+                I.WON에 대해 궁금한 점들을 확인해보세요
+            </p>
+            <button onclick="openQuestionModal()" class="bg-gradient-to-r from-blue-500 to-pink-500 text-white font-semibold px-8 py-4 rounded-lg hover:from-blue-600 hover:to-pink-600 transition-all duration-200">
+                질문하기
+            </button>
+        </div>
+    </section>
+
+    <!-- Q&A 목록 -->
+    <section class="pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="space-y-4">
+                <!-- Q&A 아이템 1 -->
+                <div class="qna-item bg-white rounded-2xl border border-pink-100 overflow-hidden">
+                    <button onclick="toggleQnA(this)" class="w-full p-6 text-left hover:bg-gray-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-sm font-bold px-3 py-1 rounded-full">Q</span>
+                                <h3 class="text-lg font-semibold text-gray-900">시술 전 상담은 어떻게 진행되나요?</h3>
+                            </div>
+                            <svg class="toggle-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="answer">
+                        <div class="px-6 pb-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-green-400 to-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full">A</span>
+                                <div class="text-gray-700 leading-relaxed">
+                                    <p class="mb-3">전문의와의 1:1 맞춤 상담을 통해 개인별 피부 상태와 원하는 결과를 자세히 분석합니다.</p>
+                                    <p class="mb-3">• 피부 타입 및 상태 진단</p>
+                                    <p class="mb-3">• 개인별 맞춤 시술 계획 수립</p>
+                                    <p class="mb-3">• 시술 과정 및 주의사항 안내</p>
+                                    <p>• 예상 결과 및 관리 방법 설명</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A 아이템 2 -->
+                <div class="qna-item bg-white rounded-2xl border border-pink-100 overflow-hidden">
+                    <button onclick="toggleQnA(this)" class="w-full p-6 text-left hover:bg-gray-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-sm font-bold px-3 py-1 rounded-full">Q</span>
+                                <h3 class="text-lg font-semibold text-gray-900">시술 후 회복 기간은 얼마나 걸리나요?</h3>
+                            </div>
+                            <svg class="toggle-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="answer">
+                        <div class="px-6 pb-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-green-400 to-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full">A</span>
+                                <div class="text-gray-700 leading-relaxed">
+                                    <p class="mb-3">시술 종류에 따라 회복 기간이 다릅니다:</p>
+                                    <p class="mb-3">• 보톡스: 2-3일 (일상생활 즉시 가능)</p>
+                                    <p class="mb-3">• 필러: 3-5일 (약간의 부기 가능)</p>
+                                    <p class="mb-3">• 레이저: 1-2주 (피부 재생 과정)</p>
+                                    <p>• 리프팅: 1-3주 (개인차 존재)</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A 아이템 3 -->
+                <div class="qna-item bg-white rounded-2xl border border-pink-100 overflow-hidden">
+                    <button onclick="toggleQnA(this)" class="w-full p-6 text-left hover:bg-gray-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-sm font-bold px-3 py-1 rounded-full">Q</span>
+                                <h3 class="text-lg font-semibold text-gray-900">시술 비용은 어떻게 되나요?</h3>
+                            </div>
+                            <svg class="toggle-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="answer">
+                        <div class="px-6 pb-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-green-400 to-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full">A</span>
+                                <div class="text-gray-700 leading-relaxed">
+                                    <p class="mb-3">개인별 맞춤 시술에 따라 비용이 달라집니다.</p>
+                                    <p class="mb-3">정확한 비용은 상담 후 안내해드리며, 다양한 이벤트와 할인 혜택을 제공하고 있습니다.</p>
+                                    <p>무료 상담을 통해 부담 없이 문의해보세요!</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A 아이템 4 -->
+                <div class="qna-item bg-white rounded-2xl border border-pink-100 overflow-hidden">
+                    <button onclick="toggleQnA(this)" class="w-full p-6 text-left hover:bg-gray-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-sm font-bold px-3 py-1 rounded-full">Q</span>
+                                <h3 class="text-lg font-semibold text-gray-900">부작용이나 안전성은 어떤가요?</h3>
+                            </div>
+                            <svg class="toggle-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="answer">
+                        <div class="px-6 pb-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-green-400 to-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full">A</span>
+                                <div class="text-gray-700 leading-relaxed">
+                                    <p class="mb-3">I.WON은 안전을 최우선으로 합니다:</p>
+                                    <p class="mb-3">• FDA 승인 정품 제품만 사용</p>
+                                    <p class="mb-3">• 전문의 직접 시술</p>
+                                    <p class="mb-3">• 철저한 사전 검사 및 상담</p>
+                                    <p class="mb-3">• 24시간 응급 대응 시스템</p>
+                                    <p>• 시술 후 지속적인 관리 서비스</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Q&A 아이템 5 -->
+                <div class="qna-item bg-white rounded-2xl border border-pink-100 overflow-hidden">
+                    <button onclick="toggleQnA(this)" class="w-full p-6 text-left hover:bg-gray-50 transition-colors">
+                        <div class="flex justify-between items-center">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-blue-500 to-pink-500 text-white text-sm font-bold px-3 py-1 rounded-full">Q</span>
+                                <h3 class="text-lg font-semibold text-gray-900">예약은 어떻게 하나요?</h3>
+                            </div>
+                            <svg class="toggle-icon w-6 h-6 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                    </button>
+                    <div class="answer">
+                        <div class="px-6 pb-6">
+                            <div class="flex items-start space-x-4">
+                                <span class="bg-gradient-to-r from-green-400 to-blue-500 text-white text-sm font-bold px-3 py-1 rounded-full">A</span>
+                                <div class="text-gray-700 leading-relaxed">
+                                    <p class="mb-3">다양한 방법으로 예약 가능합니다:</p>
+                                    <p class="mb-3">• 홈페이지 온라인 상담 신청</p>
+                                    <p class="mb-3">• 전화 상담: 02-1234-5678</p>
+                                    <p class="mb-3">• 카카오톡: @I.WON</p>
+                                    <p>• 직접 방문 상담</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 질문하기 모달 -->
+    <div id="questionModal" class="modal" style="display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0, 0, 0, 0.5); backdrop-filter: blur(4px);">
+        <div class="modal-content" style="position: relative; margin: auto; padding: 0; width: 90%; max-width: 500px; top: 50%; transform: translateY(-50%);">
+            <span class="close" onclick="closeQuestionModal()" style="position: absolute; right: 20px; top: 15px; font-size: 28px; font-weight: bold; color: #666; cursor: pointer; z-index: 1001;">&times;</span>
+            <div class="bg-white rounded-2xl p-8 shadow-2xl">
+                <div class="text-center mb-6">
+                    <h2 class="text-2xl font-do-hyeon font-black text-gray-900 mb-2">질문하기</h2>
+                    <p class="text-gray-600 text-sm">궁금한 점을 남겨주시면 빠르게 답변드리겠습니다</p>
+                </div>
+                
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">이름</label>
+                        <input id="questionName" type="text" placeholder="성함을 입력해주세요" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">연락처</label>
+                        <input id="questionPhone" type="tel" placeholder="연락처를 입력해주세요" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">제목</label>
+                        <input id="questionTitle" type="text" placeholder="질문 제목을 입력해주세요" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">질문 내용</label>
+                        <textarea id="questionContent" placeholder="궁금한 점을 자세히 작성해주세요" rows="4" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 focus:border-transparent text-sm resize-none"></textarea>
+                    </div>
+                    
+                    <div class="flex gap-3 pt-4">
+                        <button type="button" onclick="closeQuestionModal()" class="flex-1 bg-gray-200 text-gray-700 py-3 rounded-lg font-semibold hover:bg-gray-300 transition-colors">
+                            취소
+                        </button>
+                        <button type="button" onclick="submitQuestion()" class="flex-1 bg-gradient-to-r from-blue-500 to-pink-500 text-white py-3 rounded-lg font-semibold hover:from-blue-600 hover:to-pink-600 transition-all">
+                            질문 등록
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 푸터 -->
+    <footer class="bg-gray-900 text-white py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-4 gap-8">
+                <div class="lg:col-span-2">
+                    <h3 class="text-2xl font-do-hyeon font-black mb-4">I.WON</h3>
+                    <p class="text-gray-300 mb-6 leading-relaxed">
+                        개인 맞춤형 뷰티 솔루션으로 당신의 아름다움을 완성합니다.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="bg-gray-800 p-3 rounded-lg hover:bg-gray-700 transition-colors">
+                            <span class="text-sm">카카오톡</span>
+                        </a>
+                        <a href="#" class="bg-gray-800 p-3 rounded-lg hover:bg-gray-700 transition-colors">
+                            <span class="text-sm">인스타그램</span>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">빠른 링크</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li><a href="index.html" class="hover:text-white">홈</a></li>
+                        <li><a href="index.html#procedures" class="hover:text-white">시술안내</a></li>
+                        <li><a href="index.html#reviews" class="hover:text-white">후기</a></li>
+                        <li><a href="qna.html" class="hover:text-white">Q&A</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="font-semibold mb-4">연락처</h4>
+                    <ul class="space-y-2 text-gray-300">
+                        <li>📞 02-1234-5678</li>
+                        <li>📱 카카오톡: @I.WON</li>
+                        <li>🕒 평일 09:00-18:00</li>
+                        <li>📍 서울시 강남구</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center text-sm text-gray-400">
+                <p>&copy; 2024 I.WON. All rights reserved. | 사업자등록번호: 123-45-67890 | 의료기관명: I.WON</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Q&A 토글 기능
+        function toggleQnA(button) {
+            const qnaItem = button.closest('.qna-item');
+            const isActive = qnaItem.classList.contains('active');
+            
+            // 모든 Q&A 아이템 닫기
+            document.querySelectorAll('.qna-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // 클릭한 아이템만 열기 (이미 열려있었다면 닫기)
+            if (!isActive) {
+                qnaItem.classList.add('active');
+            }
+        }
+
+        // 질문하기 모달 기능
+        function openQuestionModal() {
+            document.getElementById('questionModal').style.display = 'flex';
+        }
+
+        function closeQuestionModal() {
+            document.getElementById('questionModal').style.display = 'none';
+            // 폼 초기화
+            document.getElementById('questionName').value = '';
+            document.getElementById('questionPhone').value = '';
+            document.getElementById('questionTitle').value = '';
+            document.getElementById('questionContent').value = '';
+        }
+
+        // 질문 등록 기능
+        function submitQuestion() {
+            const name = document.getElementById('questionName').value.trim();
+            const phone = document.getElementById('questionPhone').value.trim();
+            const title = document.getElementById('questionTitle').value.trim();
+            const content = document.getElementById('questionContent').value.trim();
+
+            if (!name) {
+                alert('이름을 입력해주세요.');
+                return;
+            }
+            if (!phone) {
+                alert('연락처를 입력해주세요.');
+                return;
+            }
+            if (!title) {
+                alert('질문 제목을 입력해주세요.');
+                return;
+            }
+            if (!content) {
+                alert('질문 내용을 입력해주세요.');
+                return;
+            }
+
+            // 실제로는 서버에 데이터를 전송하는 로직이 들어갑니다
+            alert('질문이 등록되었습니다. 빠른 시일 내에 답변드리겠습니다.');
+            closeQuestionModal();
+        }
+
+        // 모달 외부 클릭 시 닫기
+        window.onclick = function(event) {
+            const questionModal = document.getElementById('questionModal');
+            
+            if (event.target === questionModal) {
+                closeQuestionModal();
+            }
+        }
+    </script>
+</body>
+</html>

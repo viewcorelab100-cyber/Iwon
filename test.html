@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>성형외과 전문 UI 카드</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* 배경 그라데이션 클래스들 - master.html 톤앤매너 유지 */
+        .banner-bg-color {
+            background: linear-gradient(135deg, rgba(253, 164, 175, 0.4), rgba(196, 181, 253, 0.4));
+        }
+        
+        .procedure-bg {
+            background: linear-gradient(135deg, rgba(251, 207, 232, 0.5), rgba(219, 234, 254, 0.5));
+        }
+        
+        .doctor-bg {
+            background: linear-gradient(135deg, rgba(224, 231, 255, 0.6), rgba(253, 230, 138, 0.4));
+        }
+        
+        .review-bg {
+            background: linear-gradient(135deg, rgba(252, 231, 243, 0.5), rgba(233, 213, 255, 0.5));
+        }
+        
+        .promotion-bg {
+            background: linear-gradient(135deg, rgba(254, 202, 202, 0.5), rgba(196, 181, 253, 0.5));
+        }
+        
+        /* Do Hyeon 폰트 추가 */
+        @import url('https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap');
+        
+        .font-do-hyeon {
+            font-family: 'Do Hyeon', sans-serif;
+        }
+        
+        /* 커스텀 애니메이션 */
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.02);
+        }
+        
+        /* 별점 효과 */
+        .star-rating {
+            color: #fbbf24;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-pink-50 via-purple-50 to-blue-50 p-8">
+    <div class="max-w-7xl mx-auto space-y-8">
+        <h1 class="text-4xl font-do-hyeon font-black text-gray-800 text-center mb-12">
+            성형외과 전문 UI 카드 컬렉션
+        </h1>
+        
+        <!-- 1. 수술 프로시져 소개 카드 (전후 비교) -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100 hover-scale">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">1. 수술 프로시져 전후 비교 카드</h2>
+            
+            <div class="p-6">
+                <div class="procedure-bg rounded-xl relative overflow-hidden">
+                    <div class="flex items-stretch min-h-[400px]">
+                        <!-- 좌측: 텍스트 영역 -->
+                        <div class="flex-1 p-8 flex flex-col justify-center">
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-4 w-fit">
+                                BEST 시술
+                            </div>
+                            
+                            <h3 class="text-4xl font-do-hyeon font-black mb-4 leading-tight text-black">
+                                코 성형술<br>
+                                <span class="text-black">자연스러운 라인</span>
+                            </h3>
+                            
+                            <p class="text-black text-lg mb-6 max-w-md font-medium">
+                                개인의 얼굴형에 맞춘 맞춤형 코 성형으로 자연스럽고 아름다운 코 라인을 완성합니다.
+                                3D 시뮬레이션으로 미리 확인 가능합니다.
+                            </p>
+                            
+                            <!-- 시술 정보 -->
+                            <div class="mb-6 space-y-2">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-pink-400 rounded-full"></span>
+                                    <span class="text-sm font-medium text-gray-700">수술시간: 1-2시간</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-purple-400 rounded-full"></span>
+                                    <span class="text-sm font-medium text-gray-700">회복기간: 1-2주</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-2 h-2 bg-blue-400 rounded-full"></span>
+                                    <span class="text-sm font-medium text-gray-700">마취방법: 수면마취</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex flex-col sm:flex-row gap-3">
+                                <button class="bg-gray-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors duration-200 shadow-lg">
+                                    상담 예약하기
+                                </button>
+                                <button class="bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                                    시술 영상 보기
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- 우측: 전후 비교 이미지 -->
+                        <div class="flex-shrink-0 w-80 relative">
+                            <div class="grid grid-cols-2 h-full gap-1">
+                                <div class="relative">
+                                    <img src="before.jpg" alt="시술 전" class="w-full h-full object-cover">
+                                    <div class="absolute bottom-2 left-2 bg-black/70 text-white px-2 py-1 rounded text-xs font-bold">
+                                        BEFORE
+                                    </div>
+                                </div>
+                                <div class="relative">
+                                    <img src="after.jpg" alt="시술 후" class="w-full h-full object-cover">
+                                    <div class="absolute bottom-2 right-2 bg-pink-500 text-white px-2 py-1 rounded text-xs font-bold">
+                                        AFTER
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 2. 의료진 소개 카드 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100 hover-scale">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">2. 전문의 프로필 카드</h2>
+            
+            <div class="p-6">
+                <div class="doctor-bg rounded-xl p-8 relative">
+                    <div class="flex items-center gap-8">
+                        <!-- 의사 프로필 이미지 -->
+                        <div class="flex-shrink-0">
+                            <div class="w-32 h-32 rounded-full overflow-hidden border-4 border-white shadow-lg">
+                                <img src="doctor.jpg" alt="김성형 원장" class="w-full h-full object-cover">
+                            </div>
+                        </div>
+                        
+                        <!-- 의사 정보 -->
+                        <div class="flex-1">
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-3">
+                                대표 원장
+                            </div>
+                            
+                            <h3 class="text-3xl font-do-hyeon font-black mb-2 text-black">
+                                김성형 원장
+                            </h3>
+                            
+                            <p class="text-gray-700 text-lg mb-4 font-medium">
+                                성형외과 전문의 · 미용성형 15년 경력
+                            </p>
+                            
+                            <!-- 경력 및 학력 -->
+                            <div class="space-y-2 mb-6">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+                                    <span class="text-sm text-gray-600">서울대학교 의과대학 졸업</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+                                    <span class="text-sm text-gray-600">서울아산병원 성형외과 전공의</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+                                    <span class="text-sm text-gray-600">대한성형외과학회 정회원</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="w-1.5 h-1.5 bg-yellow-400 rounded-full"></span>
+                                    <span class="text-sm text-gray-600">코 성형 전문 3,000례 이상</span>
+                                </div>
+                            </div>
+                            
+                            <div class="flex gap-3">
+                                <button class="bg-gray-900 text-white font-semibold px-6 py-3 rounded-lg hover:bg-gray-800 transition-colors duration-200 shadow-lg">
+                                    원장님 상담 예약
+                                </button>
+                                <button class="bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                                    수술 영상 보기
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 3. 고객 리뷰 카드 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100 hover-scale">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">3. 고객 만족도 & 리뷰 카드</h2>
+            
+            <div class="p-6">
+                <div class="review-bg rounded-xl p-8 relative">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <!-- 좌측: 만족도 통계 -->
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-4">
+                                고객 만족도
+                            </div>
+                            
+                            <h3 class="text-4xl font-do-hyeon font-black mb-6 text-black">
+                                98.7% 만족도<br>
+                                <span class="text-2xl">1,247명 시술 완료</span>
+                            </h3>
+                            
+                            <!-- 별점 표시 -->
+                            <div class="flex items-center gap-2 mb-6">
+                                <div class="flex star-rating">
+                                    <span class="text-2xl">★★★★★</span>
+                                </div>
+                                <span class="text-lg font-bold text-gray-700">4.9 / 5.0</span>
+                            </div>
+                            
+                            <!-- 통계 막대 -->
+                            <div class="space-y-3">
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-medium w-16">만족도</span>
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-pink-400 h-2 rounded-full" style="width: 98.7%"></div>
+                                    </div>
+                                    <span class="text-sm font-bold">98.7%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-medium w-16">재방문</span>
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-purple-400 h-2 rounded-full" style="width: 94.3%"></div>
+                                    </div>
+                                    <span class="text-sm font-bold">94.3%</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="text-sm font-medium w-16">추천도</span>
+                                    <div class="flex-1 bg-gray-200 rounded-full h-2">
+                                        <div class="bg-blue-400 h-2 rounded-full" style="width: 96.1%"></div>
+                                    </div>
+                                    <span class="text-sm font-bold">96.1%</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 우측: 실제 리뷰 -->
+                        <div class="space-y-4">
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-8 h-8 bg-pink-100 rounded-full flex items-center justify-center">
+                                        <span class="text-sm font-bold text-pink-600">김**</span>
+                                    </div>
+                                    <div class="flex star-rating text-sm">★★★★★</div>
+                                </div>
+                                <p class="text-sm text-gray-700 leading-relaxed">
+                                    "코 성형 받았는데 정말 자연스럽게 잘 나왔어요! 원장님이 꼼꼼하게 상담해주시고 
+                                    결과도 만족스럽습니다. 주변에서 어디서 했냐고 물어봐요 ㅎㅎ"
+                                </p>
+                                <span class="text-xs text-gray-400 mt-2 block">2024.01.15</span>
+                            </div>
+                            
+                            <div class="bg-white rounded-lg p-4 shadow-sm">
+                                <div class="flex items-center gap-2 mb-2">
+                                    <div class="w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center">
+                                        <span class="text-sm font-bold text-purple-600">이**</span>
+                                    </div>
+                                    <div class="flex star-rating text-sm">★★★★★</div>
+                                </div>
+                                <p class="text-sm text-gray-700 leading-relaxed">
+                                    "눈매교정과 쌍꺼풀 수술 받았는데 회복도 빠르고 결과가 너무 만족스러워요. 
+                                    직원분들도 친절하시고 병원 시설도 깔끔해서 좋았습니다."
+                                </p>
+                                <span class="text-xs text-gray-400 mt-2 block">2024.01.10</span>
+                            </div>
+                            
+                            <button class="w-full bg-gray-900 text-white font-semibold py-3 rounded-lg hover:bg-gray-800 transition-colors duration-200">
+                                더 많은 리뷰 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 4. 할인 프로모션 카드 -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100 hover-scale">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">4. 특별 할인 프로모션 카드</h2>
+            
+            <div class="p-6">
+                <div class="promotion-bg rounded-xl p-8 relative overflow-hidden">
+                    <!-- 배경 장식 -->
+                    <div class="absolute top-4 right-4 w-20 h-20 bg-white/20 rounded-full blur-xl"></div>
+                    <div class="absolute bottom-4 left-4 w-16 h-16 bg-white/10 rounded-full blur-lg"></div>
+                    
+                    <div class="relative z-10">
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="inline-flex items-center px-4 py-2 bg-red-500 text-white rounded-full text-sm font-bold">
+                                🔥 한정 특가
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-gray-600">남은 시간</div>
+                                <div class="text-lg font-bold text-red-600">23:14:52</div>
+                            </div>
+                        </div>
+                        
+                        <h3 class="text-4xl font-do-hyeon font-black mb-4 text-black">
+                            신년 특별 이벤트<br>
+                            <span class="text-red-600">최대 50% 할인</span>
+                        </h3>
+                        
+                        <p class="text-black text-lg mb-6 font-medium">
+                            2024년 신년을 맞아 모든 시술 특별가로 제공합니다. 
+                            선착순 30명 한정, 놓치면 후회하는 기회!
+                        </p>
+                        
+                        <!-- 할인 항목들 -->
+                        <div class="grid grid-cols-2 gap-4 mb-6">
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <h4 class="font-bold text-gray-800 mb-1">코 성형</h4>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-gray-400 line-through">300만원</span>
+                                    <span class="text-red-600 font-bold">150만원</span>
+                                </div>
+                                <span class="text-xs text-red-500 font-bold">50% 할인</span>
+                            </div>
+                            
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <h4 class="font-bold text-gray-800 mb-1">눈매교정</h4>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-gray-400 line-through">180만원</span>
+                                    <span class="text-red-600 font-bold">108만원</span>
+                                </div>
+                                <span class="text-xs text-red-500 font-bold">40% 할인</span>
+                            </div>
+                            
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <h4 class="font-bold text-gray-800 mb-1">리프팅</h4>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-gray-400 line-through">250만원</span>
+                                    <span class="text-red-600 font-bold">175만원</span>
+                                </div>
+                                <span class="text-xs text-red-500 font-bold">30% 할인</span>
+                            </div>
+                            
+                            <div class="bg-white/80 rounded-lg p-4">
+                                <h4 class="font-bold text-gray-800 mb-1">지방흡입</h4>
+                                <div class="flex items-center gap-2">
+                                    <span class="text-gray-400 line-through">200만원</span>
+                                    <span class="text-red-600 font-bold">140만원</span>
+                                </div>
+                                <span class="text-xs text-red-500 font-bold">30% 할인</span>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button class="bg-red-600 text-white font-semibold px-6 py-3 rounded-lg hover:bg-red-700 transition-colors duration-200 shadow-lg">
+                                지금 바로 예약하기
+                            </button>
+                            <button class="bg-white text-gray-700 font-semibold px-6 py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm">
+                                자세한 조건 보기
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 5. 온라인 상담 예약 카드 (대화형 UI) -->
+        <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-pink-100 hover-scale">
+            <h2 class="text-xl font-semibold text-gray-800 p-6 border-b">5. AI 상담 예약 카드</h2>
+            
+            <div class="p-6">
+                <div class="bg-gradient-to-br from-blue-50 to-indigo-100 rounded-xl p-8 relative">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <!-- 좌측: 챗봇 인터페이스 -->
+                        <div>
+                            <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-transparent border border-black text-black mb-4">
+                                24시간 상담
+                            </div>
+                            
+                            <h3 class="text-3xl font-do-hyeon font-black mb-4 text-black">
+                                AI 상담봇<br>
+                                <span class="text-blue-600">즉시 답변</span>
+                            </h3>
+                            
+                            <!-- 채팅창 모형 -->
+                            <div class="bg-white rounded-lg shadow-sm max-w-sm">
+                                <!-- 채팅 헤더 -->
+                                <div class="bg-gray-100 px-4 py-3 rounded-t-lg flex items-center gap-3">
+                                    <div class="w-8 h-8 bg-blue-500 rounded-full flex items-center justify-center">
+                                        <span class="text-white text-xs">🤖</span>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-sm">성형 상담봇</div>
+                                        <div class="text-xs text-green-500">● 온라인</div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 채팅 내용 -->
+                                <div class="p-4 space-y-3 h-48 overflow-y-auto">
+                                    <div class="flex gap-2">
+                                        <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span class="text-white text-xs">🤖</span>
+                                        </div>
+                                        <div class="bg-gray-100 rounded-lg px-3 py-2 text-sm">
+                                            안녕하세요! 어떤 시술에 관심이 있으신가요?
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-2 justify-end">
+                                        <div class="bg-blue-500 text-white rounded-lg px-3 py-2 text-sm">
+                                            코 성형 궁금해요
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex gap-2">
+                                        <div class="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0">
+                                            <span class="text-white text-xs">🤖</span>
+                                        </div>
+                                        <div class="bg-gray-100 rounded-lg px-3 py-2 text-sm">
+                                            코 성형 상담을 도와드릴게요! 현재 코 모양에서 어떤 부분을 개선하고 싶으신가요?
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- 입력창 -->
+                                <div class="border-t p-3">
+                                    <div class="flex gap-2">
+                                        <input type="text" placeholder="메시지를 입력하세요..." 
+                                               class="flex-1 px-3 py-2 border rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                                        <button class="bg-blue-500 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-blue-600 transition-colors">
+                                            전송
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- 우측: 상담 정보 -->
+                        <div>
+                            <h4 class="text-2xl font-bold text-gray-800 mb-4">빠른 상담 예약</h4>
+                            <p class="text-gray-600 mb-6">
+                                AI 상담봇을 통해 24시간 언제든지 궁금한 점을 문의하세요. 
+                                전문 상담사가 실시간으로 답변해드립니다.
+                            </p>
+                            
+                            <!-- 상담 장점들 -->
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center gap-3">
+                                    <span class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">✓</span>
+                                    <span class="text-sm font-medium">24시간 즉시 응답</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">✓</span>
+                                    <span class="text-sm font-medium">전문의 직접 상담 연결</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">✓</span>
+                                    <span class="text-sm font-medium">개인정보 완전 보호</span>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <span class="w-6 h-6 bg-green-500 rounded-full flex items-center justify-center text-white text-xs">✓</span>
+                                    <span class="text-sm font-medium">상담 후 즉시 예약 가능</span>
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-3">
+                                <button class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg hover:bg-blue-700 transition-colors duration-200 shadow-lg">
+                                    상담 시작하기
+                                </button>
+                                <button class="w-full bg-white text-gray-700 font-semibold py-3 rounded-lg hover:bg-gray-50 transition-colors duration-200 shadow-sm border">
+                                    전화 상담 예약
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+
+
